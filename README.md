@@ -903,3 +903,1964 @@ Binding data and methods together.
 ### What is Polymorphism?
 
 One entity behaving in multiple forms.
+
+
+# 1️⃣5️⃣ Compile-Time Polymorphism (Static Polymorphism)
+
+## Definition
+
+Compile-Time Polymorphism is the type of polymorphism where the method to be executed is decided by the compiler during compilation.
+
+It is also known as:
+
+* Static Polymorphism
+* Early Binding
+* Compile-Time Binding
+
+---
+
+## How is it Achieved?
+
+### Method Overloading
+
+Multiple methods having:
+
+* Same name
+* Different parameters
+
+---
+
+## Example
+
+```java
+class Calculator {
+
+    int add(int a, int b){
+        return a + b;
+    }
+
+    int add(int a, int b, int c){
+        return a + b + c;
+    }
+
+    double add(double a, double b){
+        return a + b;
+    }
+}
+```
+
+---
+
+## Characteristics
+
+* Decision made at compile time
+* Faster execution
+* Achieved using method overloading
+* Improves code readability
+
+---
+
+## Advantages
+
+* Faster than runtime polymorphism
+* Easy implementation
+* Better performance
+* Increased flexibility
+
+---
+
+# 1️⃣6️⃣ Runtime Polymorphism (Dynamic Polymorphism)
+
+## Definition
+
+Runtime Polymorphism is the type of polymorphism where the method to be executed is decided during program execution.
+
+It is also known as:
+
+* Dynamic Polymorphism
+* Late Binding
+* Dynamic Binding
+
+---
+
+## How is it Achieved?
+
+### Method Overriding
+
+A child class provides its own implementation of a method already present in the parent class.
+
+---
+
+## Example
+
+```java
+class Animal {
+
+    void sound(){
+        System.out.println("Animal Sound");
+    }
+}
+
+class Dog extends Animal {
+
+    @Override
+    void sound(){
+        System.out.println("Dog Barks");
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args){
+
+        Animal a = new Dog();
+
+        a.sound();
+    }
+}
+```
+
+### Output
+
+```text
+Dog Barks
+```
+
+---
+
+## Characteristics
+
+* Decision made during execution
+* Achieved using method overriding
+* Provides flexibility
+* Supports dynamic behavior
+
+---
+
+## Advantages
+
+* Dynamic method execution
+* Better extensibility
+* Supports loose coupling
+* Flexible design
+
+---
+
+# 1️⃣7️⃣ How Does C++ Support Polymorphism?
+
+C++ supports both compile-time and runtime polymorphism.
+
+---
+
+## Compile-Time Polymorphism in C++
+
+Achieved through:
+
+### Function Overloading
+
+```cpp
+int add(int a, int b);
+int add(int a, int b, int c);
+```
+
+### Operator Overloading
+
+```cpp
+operator+
+operator-
+operator*
+```
+
+### Templates
+
+```cpp
+template<typename T>
+```
+
+---
+
+## Runtime Polymorphism in C++
+
+Achieved through:
+
+### Virtual Functions
+
+```cpp
+virtual void display();
+```
+
+Virtual functions allow method calls to be resolved during runtime.
+
+---
+
+## Benefits
+
+* Dynamic behavior
+* Code flexibility
+* Better reusability
+
+---
+
+# 1️⃣8️⃣ Inheritance
+
+## Definition
+
+Inheritance is the process by which one class acquires properties and behaviors of another class.
+
+The class that inherits is called the Child Class.
+
+The class whose properties are inherited is called the Parent Class.
+
+---
+
+## Real-Life Example
+
+A child inherits:
+
+* Name
+* Properties
+* Characteristics
+
+from parents.
+
+Similarly, classes inherit properties from other classes.
+
+---
+
+## Example
+
+```java
+class Vehicle {
+
+    void run(){
+        System.out.println("Vehicle Running");
+    }
+}
+
+class Car extends Vehicle {
+
+}
+```
+
+---
+
+## Object Creation
+
+```java
+Car c = new Car();
+
+c.run();
+```
+
+### Output
+
+```text
+Vehicle Running
+```
+
+---
+
+## Advantages of Inheritance
+
+### Code Reusability
+
+Existing code can be reused.
+
+### Easy Maintenance
+
+Changes need to be made only once.
+
+### Reduced Redundancy
+
+Duplicate code is avoided.
+
+### Better Organization
+
+Related classes stay connected.
+
+---
+
+# 1️⃣9️⃣ Types of Inheritance
+
+---
+
+## 1. Single Inheritance
+
+One child inherits from one parent.
+
+```text
+A
+|
+B
+```
+
+### Example
+
+```java
+class A {
+
+}
+
+class B extends A {
+
+}
+```
+
+---
+
+## 2. Multilevel Inheritance
+
+Inheritance chain is formed.
+
+```text
+A
+|
+B
+|
+C
+```
+
+### Example
+
+```java
+class A {
+
+}
+
+class B extends A {
+
+}
+
+class C extends B {
+
+}
+```
+
+---
+
+## 3. Hierarchical Inheritance
+
+Multiple child classes inherit from one parent.
+
+```text
+      A
+     / \
+    B   C
+```
+
+### Example
+
+```java
+class A {
+
+}
+
+class B extends A {
+
+}
+
+class C extends A {
+
+}
+```
+
+---
+
+## 4. Multiple Inheritance
+
+One child inherits from multiple parents.
+
+```text
+A   B
+ \ /
+  C
+```
+
+### Note
+
+Java does not support multiple inheritance through classes.
+
+Java supports it using interfaces.
+
+---
+
+## 5. Hybrid Inheritance
+
+Combination of two or more inheritance types.
+
+Example:
+
+* Hierarchical + Multiple
+* Single + Multiple
+
+---
+
+# 2️⃣0️⃣ Limitations of Inheritance
+
+Although inheritance is powerful, it has some drawbacks.
+
+---
+
+## Tight Coupling
+
+Parent and child classes become dependent.
+
+---
+
+## Complex Structure
+
+Deep inheritance hierarchy becomes difficult to understand.
+
+---
+
+## Maintenance Issues
+
+Changes in parent class may affect child classes.
+
+---
+
+## Increased Processing Time
+
+Multiple inheritance levels require extra navigation.
+
+---
+
+# 2️⃣1️⃣ Superclass
+
+## Definition
+
+Superclass is the class whose properties are inherited by another class.
+
+It is also called:
+
+* Parent Class
+* Base Class
+
+---
+
+## Example
+
+```java
+class Vehicle {
+
+}
+```
+
+Vehicle is the Superclass.
+
+---
+
+## Characteristics
+
+* Provides common functionality
+* Acts as a base for child classes
+* Promotes code reuse
+
+---
+
+# 2️⃣2️⃣ Subclass
+
+## Definition
+
+Subclass is the class that inherits from another class.
+
+It is also called:
+
+* Child Class
+* Derived Class
+
+---
+
+## Example
+
+```java
+class Car extends Vehicle {
+
+}
+```
+
+Car is the Subclass.
+
+---
+
+## Characteristics
+
+* Inherits parent properties
+* Can add new functionality
+* Can override methods
+
+---
+
+# 2️⃣3️⃣ Abstraction
+
+## Definition
+
+Abstraction is the process of hiding implementation details and showing only essential information to users.
+
+Users focus on:
+
+### What the system does
+
+not
+
+### How the system works internally
+
+---
+
+## Real-Life Examples
+
+### ATM Machine
+
+You know:
+
+* Withdraw money
+* Check balance
+
+You don't know:
+
+* Internal banking process
+
+---
+
+### Car
+
+You know:
+
+* Start
+* Stop
+* Drive
+
+You don't know:
+
+* Internal engine mechanism
+
+---
+
+### Mobile Phone
+
+You know:
+
+* Call
+* Message
+* Browse
+
+You don't know:
+
+* Internal hardware processing
+
+---
+
+## Advantages of Abstraction
+
+### Reduces Complexity
+
+Only important information is visible.
+
+### Better Security
+
+Implementation details remain hidden.
+
+### Easier Maintenance
+
+Internal changes do not affect users.
+
+### Improved Flexibility
+
+Implementation can change without affecting usage.
+
+---
+
+## How is Abstraction Achieved?
+
+### Abstract Class
+
+### Interface
+
+Both help hide implementation details.
+
+---
+
+# 2️⃣4️⃣ Abstract Class
+
+## Definition
+
+An Abstract Class is a class that contains one or more abstract methods.
+
+An abstract method has:
+
+* Declaration
+* No implementation
+
+---
+
+## Syntax
+
+```java
+abstract class Animal {
+
+    abstract void sound();
+}
+```
+
+---
+
+## Characteristics
+
+* Cannot create objects
+* Can contain abstract methods
+* Can contain normal methods
+* Can contain constructors
+
+---
+
+## Example
+
+```java
+abstract class Animal {
+
+    abstract void sound();
+}
+
+class Dog extends Animal {
+
+    void sound(){
+        System.out.println("Bark");
+    }
+}
+```
+
+---
+
+## Advantages
+
+* Supports abstraction
+* Code reusability
+* Better structure
+* Partial implementation possible
+
+---
+
+# 2️⃣5️⃣ How Abstraction is Different from Encapsulation?
+
+| Abstraction                             | Encapsulation                   |
+| --------------------------------------- | ------------------------------- |
+| Hides implementation                    | Hides data                      |
+| Focuses on what                         | Focuses on how                  |
+| Achieved using abstract class/interface | Achieved using access modifiers |
+| Reduces complexity                      | Provides security               |
+
+---
+
+## Interview Quick Revision
+
+### What is Compile-Time Polymorphism?
+
+Method execution decided during compilation.
+
+### What is Runtime Polymorphism?
+
+Method execution decided during runtime.
+
+### What is Inheritance?
+
+Acquiring properties from another class.
+
+### What is Superclass?
+
+Parent class.
+
+### What is Subclass?
+
+Child class.
+
+### What is Abstraction?
+
+Hiding implementation details.
+
+### What are the ways to achieve abstraction?
+
+* Abstract Class
+* Interface
+
+### Can we create an object of an abstract class?
+
+No.
+
+### Does Java support Multiple Inheritance?
+
+Not through classes.
+
+Yes, through interfaces.
+
+
+# 2️⃣6️⃣ Constructor
+
+## Definition
+
+A Constructor is a special method that is automatically called when an object is created.
+
+Its main purpose is:
+
+* Initialize object data
+* Allocate memory
+* Set default values
+
+---
+
+## Characteristics of Constructor
+
+### Same Name as Class
+
+Constructor name must be exactly the same as the class name.
+
+### No Return Type
+
+Constructors do not have any return type.
+
+### Automatically Invoked
+
+Called automatically when an object is created.
+
+### Used for Initialization
+
+Used to initialize variables and resources.
+
+---
+
+## Example
+
+```java
+class Student {
+
+    Student() {
+        System.out.println("Constructor Called");
+    }
+}
+
+public class Main {
+
+    public static void main(String[] args) {
+
+        Student s1 = new Student();
+    }
+}
+```
+
+### Output
+
+```text
+Constructor Called
+```
+
+---
+
+# 2️⃣7️⃣ Types of Constructors
+
+There are mainly three types of constructors.
+
+* Default Constructor
+* Parameterized Constructor
+* Copy Constructor
+
+---
+
+## 1. Default Constructor
+
+### Definition
+
+A constructor that takes no arguments.
+
+---
+
+### Example
+
+```java
+class Student {
+
+    Student() {
+        System.out.println("Default Constructor");
+    }
+}
+```
+
+### Output
+
+```text
+Default Constructor
+```
+
+---
+
+### Advantages
+
+* Easy initialization
+* Automatically assigns default values
+* Useful for simple objects
+
+---
+
+## 2. Parameterized Constructor
+
+### Definition
+
+A constructor that accepts parameters.
+
+Used to initialize objects with specific values.
+
+---
+
+### Example
+
+```java
+class Student {
+
+    String name;
+
+    Student(String name) {
+        this.name = name;
+    }
+
+    void display() {
+        System.out.println(name);
+    }
+}
+```
+
+---
+
+### Object Creation
+
+```java
+Student s1 = new Student("Shalu");
+```
+
+---
+
+### Advantages
+
+* Flexible initialization
+* User-defined values
+* Better control
+
+---
+
+## 3. Copy Constructor (C++)
+
+### Definition
+
+A constructor that creates a new object by copying values of another object.
+
+---
+
+### Example
+
+```cpp
+class Student {
+
+    int age;
+
+public:
+
+    Student(int a) {
+        age = a;
+    }
+
+    Student(Student &s) {
+        age = s.age;
+    }
+};
+```
+
+---
+
+### Advantages
+
+* Object cloning
+* Easy duplication
+* Reduces repeated initialization
+
+---
+
+# 2️⃣8️⃣ Copy Constructor
+
+## Definition
+
+A Copy Constructor initializes one object using another object of the same class.
+
+---
+
+## Why Use Copy Constructor?
+
+* Duplicate objects
+* Clone data
+* Efficient object creation
+
+---
+
+## Example
+
+```cpp
+class Demo {
+
+public:
+
+    int x;
+
+    Demo(int a) {
+        x = a;
+    }
+
+    Demo(Demo &obj) {
+        x = obj.x;
+    }
+};
+```
+
+---
+
+## Benefits
+
+* Saves time
+* Reuses object data
+* Easy object copying
+
+---
+
+# 2️⃣9️⃣ Destructor
+
+## Definition
+
+A Destructor is a special method that automatically destroys objects and releases memory.
+
+It performs cleanup operations before an object is removed.
+
+---
+
+## Characteristics
+
+### Same Name as Class
+
+Uses (~) symbol before class name.
+
+### No Return Type
+
+Destructor does not return anything.
+
+### Automatically Called
+
+Invoked automatically when object goes out of scope.
+
+### Releases Resources
+
+Frees memory and resources.
+
+---
+
+## Syntax
+
+```cpp
+~Student() {
+
+}
+```
+
+---
+
+## Example
+
+```cpp
+class Student {
+
+public:
+
+    ~Student() {
+        cout << "Object Destroyed";
+    }
+};
+```
+
+---
+
+## Advantages
+
+* Prevents memory leaks
+* Resource cleanup
+* Better memory management
+
+---
+
+# 3️⃣0️⃣ Class vs Structure
+
+## Definition of Structure
+
+Structure is a user-defined data type used to group variables.
+
+---
+
+## Structure Example
+
+```cpp
+struct Student {
+
+    int age;
+    char name[20];
+};
+```
+
+---
+
+## Difference Between Class and Structure
+
+| Class                     | Structure                    |
+| ------------------------- | ---------------------------- |
+| Supports OOP Concepts     | Limited OOP Support          |
+| Used for Complex Programs | Used for Simple Data Storage |
+| Supports Abstraction      | No Complete Abstraction      |
+| Supports Encapsulation    | Limited Encapsulation        |
+| More Secure               | Less Secure                  |
+
+---
+
+## Interview Point
+
+Class is preferred in Object-Oriented Programming because it supports:
+
+* Encapsulation
+* Inheritance
+* Polymorphism
+* Abstraction
+
+---
+
+# 3️⃣1️⃣ Interface
+
+## Definition
+
+An Interface is a blueprint of a class.
+
+It contains method declarations but not their implementation.
+
+---
+
+## Why Use Interface?
+
+Interfaces define rules that classes must follow.
+
+---
+
+## Characteristics
+
+### Contains Method Declarations
+
+Only method signatures are provided.
+
+### Supports Abstraction
+
+Implementation remains hidden.
+
+### Supports Multiple Inheritance
+
+Java allows multiple inheritance through interfaces.
+
+### Cannot Create Objects
+
+Interfaces cannot be instantiated.
+
+---
+
+## Example
+
+```java
+interface Animal {
+
+    void sound();
+}
+```
+
+---
+
+## Implementation
+
+```java
+class Dog implements Animal {
+
+    public void sound() {
+        System.out.println("Bark");
+    }
+}
+```
+
+---
+
+## Advantages
+
+* Loose Coupling
+* Better Design
+* Supports Multiple Inheritance
+* Improves Flexibility
+
+---
+
+# 3️⃣2️⃣ Abstract Class vs Interface
+
+| Abstract Class               | Interface                               |
+| ---------------------------- | --------------------------------------- |
+| Uses abstract keyword        | Uses interface keyword                  |
+| Can contain normal methods   | Traditionally contains abstract methods |
+| Supports partial abstraction | Supports full abstraction               |
+| Uses extends                 | Uses implements                         |
+| Can have constructors        | Cannot have constructors                |
+| Single inheritance           | Multiple inheritance                    |
+
+---
+
+## Example of Abstract Class
+
+```java
+abstract class Animal {
+
+    abstract void sound();
+
+    void sleep() {
+        System.out.println("Sleeping");
+    }
+}
+```
+
+---
+
+## Example of Interface
+
+```java
+interface Animal {
+
+    void sound();
+}
+```
+
+---
+
+# 3️⃣3️⃣ Access Modifiers (Access Specifiers)
+
+## Definition
+
+Access Modifiers control the visibility and accessibility of classes, variables, methods, and constructors.
+
+---
+
+## Types of Access Modifiers
+
+### 1. Public
+
+Accessible from anywhere.
+
+```java
+public class Student {
+
+}
+```
+
+---
+
+### 2. Private
+
+Accessible only inside the same class.
+
+```java
+private int salary;
+```
+
+---
+
+### 3. Protected
+
+Accessible within package and subclasses.
+
+```java
+protected int age;
+```
+
+---
+
+### 4. Default
+
+Accessible only within the same package.
+
+```java
+int marks;
+```
+
+---
+
+## Access Modifier Table
+
+| Modifier  | Same Class | Same Package | Child Class | Other Package |
+| --------- | ---------- | ------------ | ----------- | ------------- |
+| Private   | ✅          | ❌            | ❌           | ❌             |
+| Default   | ✅          | ✅            | ❌           | ❌             |
+| Protected | ✅          | ✅            | ✅           | ❌             |
+| Public    | ✅          | ✅            | ✅           | ✅             |
+
+---
+
+# 3️⃣4️⃣ Exception
+
+## Definition
+
+An Exception is an unexpected event that occurs during program execution and interrupts the normal flow of a program.
+
+---
+
+## Common Examples
+
+### Arithmetic Exception
+
+```java
+10 / 0
+```
+
+---
+
+### Array Index Out Of Bounds
+
+```java
+arr[100]
+```
+
+---
+
+### Null Pointer Exception
+
+```java
+String s = null;
+s.length();
+```
+
+---
+
+### File Not Found Exception
+
+Attempting to access a file that does not exist.
+
+---
+
+## Why Exceptions Occur?
+
+* Invalid input
+* Logical errors
+* Missing resources
+* Invalid operations
+
+---
+
+# 3️⃣5️⃣ Exception Handling
+
+## Definition
+
+Exception Handling is the process of handling runtime errors so that the program does not terminate abnormally.
+
+---
+
+## Benefits
+
+* Prevents program crash
+* Improves reliability
+* Provides meaningful error messages
+* Ensures smooth execution
+
+---
+
+## Keywords Used
+
+```java
+try
+catch
+finally
+throw
+throws
+```
+
+---
+
+## Example
+
+```java
+try {
+
+    int result = 10 / 0;
+
+}
+catch(Exception e) {
+
+    System.out.println(e);
+}
+```
+
+---
+
+## Flow of Exception Handling
+
+```text
+Exception Occurs
+       ↓
+     try
+       ↓
+    catch
+       ↓
+   finally
+```
+
+---
+
+## Advantages
+
+* Better user experience
+* Stable applications
+* Easier debugging
+
+---
+# 3️⃣6️⃣ Garbage Collection
+
+## Definition
+
+Garbage Collection (GC) is the process of automatically removing unused objects from memory.
+
+It helps free memory occupied by objects that are no longer required.
+
+---
+
+## Why Garbage Collection is Needed?
+
+During program execution, many objects are created.
+
+Some objects become unused after execution.
+
+If these objects are not removed:
+
+* Memory gets wasted
+* Performance decreases
+* Application may crash
+
+Garbage Collection solves this problem.
+
+---
+
+## How Garbage Collection Works?
+
+### Step 1
+
+Object is created.
+
+```java id="8kpqls"
+Student s1 = new Student();
+```
+
+### Step 2
+
+Object becomes unreachable.
+
+```java id="pvb7m4"
+s1 = null;
+```
+
+### Step 3
+
+Garbage Collector removes the object.
+
+---
+
+## Advantages
+
+### Automatic Memory Management
+
+Programmer does not need to free memory manually.
+
+### Prevents Memory Leaks
+
+Unused memory is released automatically.
+
+### Improves Performance
+
+More free memory becomes available.
+
+### Reduces Errors
+
+Less chance of memory-related bugs.
+
+---
+
+## Important Interview Question
+
+### Can we force Garbage Collection?
+
+No.
+
+We can only request it.
+
+```java id="e6lm3w"
+System.gc();
+```
+
+JVM decides whether to run GC or not.
+
+---
+
+# 3️⃣7️⃣ Can We Run a Java Application Without OOPs?
+
+## Answer
+
+No.
+
+Java is fundamentally based on Object-Oriented Programming.
+
+Every Java program is written inside classes.
+
+---
+
+## Example
+
+```java id="4r6pfk"
+class Main {
+
+    public static void main(String[] args) {
+
+    }
+}
+```
+
+Without a class, Java code cannot execute.
+
+---
+
+## Interview Point
+
+### Java
+
+* Purely Class-Based Language
+* Strongly OOP-Oriented
+
+### C++
+
+Can support:
+
+* OOP Programming
+* Procedural Programming
+
+---
+
+# 3️⃣8️⃣ OOPs Interview Questions (Theory)
+
+---
+
+## What is OOPs?
+
+Object-Oriented Programming is a programming paradigm that uses classes and objects to design software.
+
+---
+
+## What are the Four Pillars of OOPs?
+
+* Encapsulation
+* Inheritance
+* Polymorphism
+* Abstraction
+
+---
+
+## What is a Class?
+
+A blueprint used to create objects.
+
+---
+
+## What is an Object?
+
+An instance of a class.
+
+---
+
+## What is Encapsulation?
+
+Binding data and methods together into a single unit.
+
+---
+
+## What is Data Hiding?
+
+Restricting direct access to variables using access modifiers.
+
+---
+
+## What is Inheritance?
+
+Acquiring properties and methods from another class.
+
+---
+
+## What is Polymorphism?
+
+One entity behaving in multiple forms.
+
+---
+
+## What is Abstraction?
+
+Hiding implementation details and showing only essential information.
+
+---
+
+## What is a Constructor?
+
+A special method used to initialize objects.
+
+---
+
+## What is a Destructor?
+
+A special method used to destroy objects and release memory.
+
+---
+
+## What is Method Overloading?
+
+Multiple methods having:
+
+* Same Name
+* Different Parameters
+
+---
+
+## What is Method Overriding?
+
+A child class providing a new implementation of a parent method.
+
+---
+
+## What is Interface?
+
+A blueprint that contains method declarations.
+
+---
+
+## What is an Abstract Class?
+
+A class containing abstract methods.
+
+---
+
+## Difference Between Interface and Abstract Class?
+
+| Interface            | Abstract Class      |
+| -------------------- | ------------------- |
+| Full abstraction     | Partial abstraction |
+| Implements           | Extends             |
+| No constructor       | Constructor allowed |
+| Multiple inheritance | Single inheritance  |
+
+---
+
+## What is Runtime Polymorphism?
+
+Method execution decided during runtime.
+
+---
+
+## What is Compile-Time Polymorphism?
+
+Method execution decided during compilation.
+
+---
+
+## What is a Superclass?
+
+Parent class.
+
+---
+
+## What is a Subclass?
+
+Child class.
+
+---
+
+## What is Garbage Collection?
+
+Automatic removal of unused objects from memory.
+
+---
+
+## What is Exception?
+
+An unexpected runtime event that interrupts program execution.
+
+---
+
+## What is Exception Handling?
+
+A mechanism to handle runtime errors.
+
+---
+
+# 3️⃣9️⃣ OOPs Coding Questions
+
+## Question 1
+
+### Multiple Inheritance Constructor Call Order
+
+```cpp id="v4zlyv"
+class BaseClass1 {
+
+public:
+
+    BaseClass1() {
+
+        cout << "BaseClass1 constructor called";
+    }
+};
+
+class BaseClass2 {
+
+public:
+
+    BaseClass2() {
+
+        cout << "BaseClass2 constructor called";
+    }
+};
+
+class DerivedClass :
+public BaseClass1,
+public BaseClass2 {
+
+public:
+
+    DerivedClass() {
+
+        cout << "DerivedClass constructor called";
+    }
+};
+```
+
+---
+
+### Output
+
+```text id="hqbx72"
+BaseClass1 constructor called
+BaseClass2 constructor called
+DerivedClass constructor called
+```
+
+---
+
+### Reason
+
+Base class constructors are called first.
+
+Execution follows inheritance order from left to right.
+
+Then child constructor executes.
+
+---
+
+# 4️⃣0️⃣ Output Based Question
+
+## Static Block Execution
+
+```java id="j62i39"
+class Scaler {
+
+    static {
+
+        System.out.println("a");
+    }
+
+    static int i = 100;
+}
+
+public class Main {
+
+    static {
+
+        System.out.println("b");
+    }
+
+    public static void main(String[] args) {
+
+        System.out.println("c");
+
+        System.out.println(Scaler.i);
+    }
+}
+```
+
+---
+
+### Output
+
+```text id="m1xcnc"
+b
+c
+a
+100
+```
+
+---
+
+### Reason
+
+1. Main class static block executes first.
+2. Main method starts.
+3. Scaler class loads.
+4. Scaler static block executes.
+5. Value of i is printed.
+
+---
+
+# 4️⃣1️⃣ Output Based Question
+
+## Conversion Constructor Example
+
+```cpp id="4ql65c"
+class ClassA {
+
+public:
+
+    ClassA(int ii = 0) : i(ii) {}
+
+    void show() {
+
+        cout << "i = " << i;
+    }
+
+private:
+
+    int i;
+};
+
+class ClassB {
+
+public:
+
+    ClassB(int xx) : x(xx) {}
+
+    operator ClassA() const {
+
+        return ClassA(x);
+    }
+
+private:
+
+    int x;
+};
+```
+
+---
+
+### Output
+
+```text id="yn1xqz"
+i = 10
+i = 20
+```
+
+---
+
+### Reason
+
+ClassA contains a conversion constructor.
+
+ClassB contains a conversion operator.
+
+Therefore both statements execute successfully.
+
+---
+
+# 4️⃣2️⃣ Output Based Question
+
+## Main Method Overloading
+
+```java id="7z2f4v"
+public class Demo {
+
+    public static void main(String[] args) {
+
+        System.out.println("Main1");
+    }
+
+    public static void main(String args) {
+
+        System.out.println("Main2");
+    }
+}
+```
+
+---
+
+### Output
+
+```text id="h5zlkc"
+Main1
+```
+
+---
+
+### Reason
+
+JVM recognizes only:
+
+```java id="isw7ei"
+public static void main(String[] args)
+```
+
+Other overloaded versions are ignored.
+
+---
+
+# 4️⃣3️⃣ Output Based Question
+
+## Diamond Problem Memory Example
+
+```cpp id="cf1svr"
+class BaseClass {
+
+    int arr[10];
+};
+
+class DerivedBaseClass1 : public BaseClass {
+
+};
+
+class DerivedBaseClass2 : public BaseClass {
+
+};
+
+class DerivedClass :
+public DerivedBaseClass1,
+public DerivedBaseClass2 {
+
+};
+```
+
+---
+
+### Output
+
+```text id="o8m9tw"
+80
+```
+
+(Assuming int size = 4 bytes)
+
+---
+
+### Reason
+
+BaseClass contains:
+
+```text id="2y2ik7"
+10 × 4 = 40 bytes
+```
+
+DerivedClass inherits BaseClass twice.
+
+```text id="gmwacn"
+40 + 40 = 80 bytes
+```
+
+This creates duplicate memory usage.
+
+Virtual Base Class can solve this problem.
+
+---
+
+# 🎯 OOPs Quick Revision Sheet
+
+## Four Pillars
+
+* Encapsulation
+* Inheritance
+* Polymorphism
+* Abstraction
+
+---
+
+## Types of Polymorphism
+
+### Compile-Time
+
+* Method Overloading
+* Operator Overloading
+
+### Runtime
+
+* Method Overriding
+
+---
+
+## Types of Inheritance
+
+* Single
+* Multilevel
+* Hierarchical
+* Multiple
+* Hybrid
+
+---
+
+## Constructor Types
+
+* Default Constructor
+* Parameterized Constructor
+* Copy Constructor
+
+---
+
+## Access Modifiers
+
+* Public
+* Private
+* Protected
+* Default
+
+---
+
+## Exception Keywords
+
+```java id="0n8hgh"
+try
+catch
+finally
+throw
+throws
+```
+
+---
+
+## Abstraction Achieved By
+
+* Abstract Class
+* Interface
+
+---
+
+## Memory Management
+
+* Garbage Collection
+* Destructor (C++)
+* JVM Memory Cleanup
+
+---
+
+# ✅ OOPs Complete
+
+After finishing these notes, you should be comfortable with:
+
+* OOP Theory
+* Interview Questions
+* Viva Questions
+* Placement Preparation
+* Coding Round Concepts
+* Output-Based Questions
+* Java OOP Fundamentals
+* C++ OOP Fundamentals
